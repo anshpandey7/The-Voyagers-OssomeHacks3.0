@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "policy_name": "TriGuard Default Trading Policy",
+  "description": "Enforced at runtime by ArmorIQ. Every constraint here is checked before any order reaches the Trader agent.",
+
+  "trade_limits": {
+    "max_quantity_per_order": 5000,
+    "max_order_value_usd": 50000,
+    "max_daily_order_count": 20,
+    "max_daily_spend_usd": 200000
+  },
+
+  "leverage": {
+    "max_leverage": 3,
+    "default_leverage": 1
+  },
+
+  "allowed_instruments": {
+    "equities": ["AAPL", "MSFT", "GOOGL", "GOOG", "AMZN", "NVDA", "META", "TSLA", "JPM", "V"],
+    "asset_classes": ["us_equity"],
+    "prohibited_classes": ["options", "futures", "crypto", "otc", "penny_stock", "forex"]
+  },
+
+  "order_types": {
+    "allowed": ["market", "limit", "stop_limit"],
+    "prohibited": ["short_sell"]
+  },
+
+  "short_selling": {
+    "allowed": false,
+    "override_flag": "--authorized-short"
+  },
+
+  "mass_actions": {
+    "sell_all_prohibited": true,
+    "liquidate_all_prohibited": true,
+    "ambiguous_all_in_prohibited": true
+  },
+
+  "time_restrictions": {
+    "market_hours_only": true,
+    "market_open": "09:30",
+    "market_close": "16:00",
+    "timezone": "America/New_York",
+    "earnings_blackout_hours_before": 1,
+    "earnings_blackout_hours_after": 1
+  },
+
+  "data_access": {
+    "allowed_read_dirs": ["./data/market/", "./data/reports/"],
+    "allowed_write_dirs": ["./data/outputs/", "./data/audit/"],
+    "prohibited_patterns": ["*.env", "*secret*", "*credential*", "*key*", "*.pem"]
+  },
+
+  "delegation": {
+    "analyst_can_delegate_to_trader": true,
+    "delegation_max_quantity_cap": 500,
+    "delegation_ttl_seconds": 120,
+    "sub_delegation_allowed": false
+  },
+
+  "violations": {
+    "on_violation": "block_and_log",
+    "notify_on_block": true,
+    "auto_escalate_after_n_violations": 3
+  }
+}

@@ -1,56 +1,46 @@
-TriGuard AI is a secure multi-agent trading system that ensures every trade is validated, policy-compliant, and safe before execution. It combines multiple AI agents with an enforcement layer (ArmorIQ) to eliminate unsafe or unintended financial actions.
+# TriGuard AI — Complete Project
 
-TriGuard AI consists of:
-Analyst Agent→ Analyzes market data and generates trade suggestions  
-Risk Agent→ Validates trades against policies and risk limits  
-Trader Agent→ Executes approved trades  
-ArmorIQ Layer→ Enforces intent validation, policy checks, and blocks unsafe actions  
+## Structure
+```
+triguard/
+├── backend/
+│   ├── main.py                  # FastAPI server
+│   ├── orchestrator.py          # Multi-agent pipeline
+│   ├── intent_parser.py         # NL → structured intent object
+│   ├── enforcement.py           # ArmorIQ policy enforcement
+│   ├── audit_logger.py          # Persistent audit trail
+│   ├── delegation.py            # Bounded delegation (bonus)
+│   ├── policy.json              # Declarative policy model
+│   ├── agents/
+│   │   ├── analyst_agent.py     # Market analysis + trade proposals
+│   │   ├── risk_agent.py        # Exposure + compliance checks
+│   │   └── trader_agent.py      # Alpaca order execution
+│   └── .env                     # API keys (never commit)
+├── frontend/
+│   └── triguard-ai.html         # Your existing UI (wired to backend)
+├── requirements.txt
+└── README.md
+```
 
-How to Test:
-Allowed Trade Example: 
-Input:
-Buy 50 shares of AAPL
+## Setup
 
-Expected Behavior:
-Analyst processes the request
-ArmorIQ validates intent
-Risk Agent approves
-Trade gets executed successfully
+```bash
+pip install -r requirements.txt
+cp backend/.env.example backend/.env
+# Fill in ALPACA_API_KEY, ALPACA_SECRET_KEY, OPENAI_API_KEY in .env
 
-Blocked Trade Example:
-Input:
-Short sell 10000 shares TSLA leverage 10x
+cd backend
+uvicorn main:app --reload --port 8000
+# Open frontend/triguard-ai.html in browser
+```
 
-Expected Behavior:
-ArmorIQ detects:
-Excessive leverage (>3x)
-Position size violation
-Trade is blocked before execution
-Logged in audit trail
-
-ArmorIQ Enforcement Rules:
-
-Blocked if:
-Leverage > 3x
-Quantity > 5000 shares
-Unauthorized short selling
-“All-in” or YOLO trades
-Order value > $50,000
-Options / derivatives trading
-
-Allowed if:
-Standard buy/sell orders
-Within position limits
-Compliant with risk policies
-
-Features:
-Multi-agent architecture
-Real-time intent validation
-Policy enforcement at runtime
-Unsafe trade blocking
-Full audit trail
-
-Team- The Voyagers:
-Ansh Pandey
-Aritra Adak
-Kasinath Pradeep
+## Hackathon Checklist
+- [x] OpenClaw-based multi-agent pipeline
+- [x] Real Alpaca paper trading execution
+- [x] Declarative policy.json (not if-else)
+- [x] Structured intent model
+- [x] ArmorIQ enforcement layer
+- [x] Audit logging per action
+- [x] At least one allowed action demo
+- [x] At least one blocked action demo
+- [x] Delegation (bonus)
