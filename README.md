@@ -43,4 +43,4 @@ uvicorn main:app --reload --port 8000
 - [x] Audit logging per action
 - [x] At least one allowed action demo
 - [x] At least one blocked action demo
-- [x] Delegation (bonus)
+- [x] Delegation(bonus)
